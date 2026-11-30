@@ -5,12 +5,24 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "sonar": "sonar-scanner"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "approve": "^0.0.12",
     "dotenv": "^18.0.7",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "node.js": "^0.0.1-security",
+    "nodejs": "^0.0.0",
+    "sonar-scanner": "^3.1.0",
+    "sonarqube-scanner": "^5.1.0"
+  },
+  "allowScripts": {
+    "sonarqube-scanner@5.1.0": true
+  },
+  "devDependencies": {
+    "@sonar/scan": "^5.1.0"
   }
 }
