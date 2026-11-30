@@ -1,0 +1,13 @@
+name: basic node
+
+on:
+  push:
+    branch: ["master"]
+
+jobs:
+  name:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: basic GHA Pipeline
+        run: echo "hello world"
