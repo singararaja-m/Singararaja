@@ -26,7 +26,7 @@ jobs:
           echo "PORT=8080" >> .env.development
           echo "APP=GHA_DEVELOPMENT_APP" >> .env.development
           
-          echo "PORT=5001 >> .env.production
+          echo "PORT=5001">> .env.production
           echo "APP=GHA_PRODUCTION_APP" >> .env.production
  
       - name: Run the application
