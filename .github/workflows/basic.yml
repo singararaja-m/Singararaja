@@ -6,7 +6,7 @@ on:
 
 jobs:
   name:
-    runs-on: ubuntu-26.04
+    runs-on: wsl-linux
 
     steps:
       - name: basic GHA Pipeline
