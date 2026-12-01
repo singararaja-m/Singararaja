@@ -1,0 +1,31 @@
+name: basic node
+
+on:
+  push:
+    branches: : ["master"]
+   workflow_dispatch: 
+
+jobs:
+  name:
+    runs-on: wsl-linux
+
+    steps:
+      - name: name clone
+        uses: actions/checkout@v7
+
+      - name: npm install
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install dependency npm
+        run: npm install
+
+      - name: Run the application
+        run: |
+          node app.js &
+          sleep 5
+          curl http://localhost:8080
+          curl http://localhost:8080/health
+          pkill -f "node app.js"
+        
