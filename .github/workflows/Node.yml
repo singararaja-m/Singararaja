@@ -2,8 +2,8 @@ name: basic node
 
 on:
   push:
-    branch: ["master"]
-   workflow_dispatch: 
+    branches: ["master"]
+  workflow_dispatch: 
 
 jobs:
   name:
