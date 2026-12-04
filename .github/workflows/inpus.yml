@@ -5,7 +5,7 @@ on:
     branches: ["master"]
   workflow_dispatch: 
     inputs:
-      environments:
+      environment:
         description: "choose the environment application"
         required: true
         default: "development"
@@ -27,7 +27,7 @@ on:
 jobs:
   name:
     runs-on: NODE
-    environment: prod
+    environment: ${{ github.ref_name == 'master' && 'prod' || 'dev' }}
 
       
     steps:
@@ -44,15 +44,17 @@ jobs:
 
       - name: Create .env file
         run: |
-          echo "PORT=8080" >> .env.development
-          echo "APP=GHA_DEVELOPMENT_APP" >> .env.development
-          
-          echo "PORT=5001">> .env.production
-          echo "APP=GHA_PRODUCTION_APP" >> .env.production
+          if [[ "${{ github.event.inputs.environment}}" == "devlopment" ]]; then
+            echo "PORT=8080" >> .env.development
+            echo "APP=GHA_DEVELOPMENT_APP" >> .env.development
+          else
+            echo "PORT=5001">> .env.production
+            echo "APP=GHA_PRODUCTION_APP" >> .env.production
+          fi
  
       - name: Run the application
         run: |
-          node app.js ${{ github.event.inputs.environments }} &
+          node app.js ${{ github.event.inputs.environment }} &
           sleep 5
           curl http://localhost:${{ github.event.inputs.port }}
           curl http://localhost:${{ github.event.inputs.port }}/health
