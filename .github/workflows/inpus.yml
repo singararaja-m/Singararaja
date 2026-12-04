@@ -26,7 +26,7 @@ on:
        
 jobs:
   name:
-    runs-on: wsl-linux
+    runs-on: NODE
 
       
     steps:
