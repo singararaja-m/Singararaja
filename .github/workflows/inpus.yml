@@ -27,6 +27,7 @@ on:
 jobs:
   name:
     runs-on: NODE
+    environment: prod
 
       
     steps:
