@@ -21,3 +21,4 @@ jobs:
             -Dsonar.sources=.
             -Dsonar.host.url=${{ vars.sonar_host_url }}
             -Dsonar.token=${{ secrets.sonar_token }}
+            -Dsonar.qualitygate.wait=true
