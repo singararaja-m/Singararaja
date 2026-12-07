@@ -1,0 +1,23 @@
+name: Sonar pipeline
+
+on:
+  pull_request: 
+    branches: ["master"]
+  workflow_dispatch: 
+
+jobs:
+  sonar:
+    runs-on: self-hosted
+
+    steps:
+      - name: clone code
+        uses: actions/checkout@v7
+
+      - name: sonar
+        uses: SonarSource/sonarqube-scan-action@<action version>
+        with:
+          args: >
+            -Dsonar.projectKey=Nodeapplication 
+            -Dsonar.sources=.
+            -Dsonar.host.url=${{ vars.sonar_host_url }}
+            -Dsonar.token=${{ secrets.sonar_token }}
