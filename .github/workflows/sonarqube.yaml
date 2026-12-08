@@ -1,0 +1,27 @@
+name: Sonar pipeline
+
+on:
+  pull_request: 
+    branches: ["master"]
+  workflow_dispatch: 
+
+jobs:
+  sonarqube:
+    runs-on: self-hosted
+
+    steps:
+      - name: clone code
+        uses: actions/checkout@v7
+
+      - name: Install unzip
+        run: sudo apt-get update && sudo apt-get install -y unzip
+
+      - name: sonar
+        uses: SonarSource/sonarqube-scan-action@v8
+        with:
+          args: >
+            -Dsonar.projectKey=Nodeapplication 
+            -Dsonar.sources=.
+            -Dsonar.host.url=${{ vars.sonar_host_url }}
+            -Dsonar.token=${{ secrets.sonar_token }}
+            -Dsonar.qualitygate.wait=true

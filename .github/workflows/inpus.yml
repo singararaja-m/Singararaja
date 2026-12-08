@@ -1,0 +1,61 @@
+name: inputs node app
+
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch: 
+    inputs:
+      environment:
+        description: "choose the environment application"
+        required: true
+        default: "development"
+        type: choice
+        options:
+          - development
+          - production
+
+      port:
+        description: "choose the port in which application"
+        required: true
+        default: "8080"
+        type: choice
+        options:
+          - 8080
+          - 5001
+        
+       
+jobs:
+  name:
+    runs-on: NODE
+    environment: ${{ github.ref_name == 'master' && 'prod' || 'dev' }}
+
+      
+    steps:
+      - name: name clone
+        uses: actions/checkout@v7
+
+      - name: npm install
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependency npm
+        run: npm install
+
+      - name: Create .env file
+        run: |
+          if [[ "${{ github.event.inputs.environment}}" == "devlopment" ]]; then
+            echo "PORT=8080" >> .env.development
+            echo "APP=GHA_DEVELOPMENT_APP" >> .env.development
+          else
+            echo "PORT=5001">> .env.production
+            echo "APP=GHA_PRODUCTION_APP" >> .env.production
+          fi
+ 
+      - name: Run the application
+        run: |
+          node app.js ${{ github.event.inputs.environment }} &
+          sleep 5
+          curl http://localhost:${{ github.event.inputs.port }}
+          curl http://localhost:${{ github.event.inputs.port }}/health
+          pkill -f "node app.js"

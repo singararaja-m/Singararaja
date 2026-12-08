@@ -1,0 +1,13 @@
+name: basic node
+
+on:
+  push:
+    branch: ["master"]
+
+jobs:
+  name:
+    runs-on: wsl-linux
+
+    steps:
+      - name: basic GHA Pipeline
+        run: echo "hello world"

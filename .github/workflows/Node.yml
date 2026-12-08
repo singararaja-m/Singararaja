@@ -1,0 +1,39 @@
+name: basic node
+
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch: 
+
+jobs:
+  name:
+    runs-on: wsl-linux
+
+    steps:
+      - name: name clone
+        uses: actions/checkout@v7
+
+      - name: npm install
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install dependency npm
+        run: npm install
+
+      - name: Create .env file
+        run: |
+          echo "PORT=8080" >> .env.development
+          echo "APP=GHA_DEVELOPMENT_APP" >> .env.development
+          
+          echo "PORT=5001">> .env.production
+          echo "APP=GHA_PRODUCTION_APP" >> .env.production
+ 
+      - name: Run the application
+        run: |
+          node app.js &
+          sleep 5
+          curl http://localhost:8080
+          curl http://localhost:8080/health
+          pkill -f "node app.js"
+        
