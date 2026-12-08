@@ -1,0 +1,29 @@
+name: DOCKER CI PIPELINE
+
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch: 
+
+jobs:
+  name:
+    runs-on: NODE
+
+    steps:
+      - name: name clone
+        uses: actions/checkout@v7
+
+      - name: login dockerhub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
+      - name: build docker images
+        run: docker build -f dockerfile.multistage -t dockermultistage .
+
+      - name: tag and pus docker image
+        run: |
+          SHORT_SHA=${GITHUB_SHA::7}
+          docker tag dockermultistage ${{ vars.DOCKERHUB_USERNAME }}/nodeapplication:$SHORT_SHA
+          docker push ${{ vars.DOCKERHUB_USERNAME }}/nodeapplication:$SHORT_SHA
