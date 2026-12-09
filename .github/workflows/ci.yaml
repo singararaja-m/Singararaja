@@ -28,6 +28,7 @@ jobs:
 
   docker: 
     runs-on: NODE
+    needs: sonarqube
 
     
     steps:
