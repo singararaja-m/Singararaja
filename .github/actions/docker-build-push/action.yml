@@ -26,7 +26,7 @@ runs:
 
     - name: build docker images
       shell: 
-      run: docker build -f ${{ inputs.dockerfile-name }} -t docker-mul .
+      run: docker build -f ${{ inputs.dockerfile-name }} -t dockerfile .
 
     - name: tag and push docker images
       shell:
