@@ -1,0 +1,41 @@
+name: Docker bulid push
+
+inputs:
+  username:
+    description: Dockerhub username
+    required: true
+  password:
+    description: Dockerhub Password
+    required: true
+  dockerfile.name:
+    description: Dockerfile-name
+    required: true
+  dockerhub-repo:
+    description: Dockerhub-repo
+    required: true
+
+runs:
+  using: "composite"
+
+  steps:
+    - name: login to docker hub 
+      uses: docker/login-action@v4
+      with:
+        username: ${{ inputs.username }}
+        password: ${{ inputs.password }}
+
+    - name: build docker images
+      shell: 
+      run: docker build -f ${{ inputs.dockerfile.name }} -t docker-multi .
+
+    - name: tag and push docker images
+      shell:
+      run: |
+        SHORT_SHA={GITHUB::7}
+        docker tag dockerfile ${{ inputs.username }}/${{ inputs.dockerhub-repo }}:SHORT_SHA
+        docker push ${{ inputs.username }}/${{ inputs.dockerhub-repo }}:SHORT_SHA
+        
+      
+      
+    
+
