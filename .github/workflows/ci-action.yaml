@@ -39,5 +39,5 @@ jobs:
         with:
           username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
-          dockerfile.name: Dockerfile.multistage
+          dockerfile-name: Dockerfile.multistage
           dockerhub-repo: nodeapplication
