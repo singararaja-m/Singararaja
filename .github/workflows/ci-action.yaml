@@ -31,7 +31,7 @@ jobs:
     environment: ${{ github.ref_name == 'master' && 'prod' || 'dev' }}
 
     steps:
-      - name:  name: Clone code
+      - name: Clone code
         uses: actions/checkout@v7
 
       - name: Login Build and Push to DockerHub
