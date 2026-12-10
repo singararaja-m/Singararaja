@@ -1,0 +1,43 @@
+name: CI Action pipeline
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+  workflow_dispatch:
+
+jobs:
+  sonarqube:
+    runs-on: NODE
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: clone code
+        uses: actions/checkout@v7
+
+      - name: sonar
+        uses: SonarSource/sonarqube-scan-action@v8
+        with:
+          args: >
+            -Dsonar.projectKey=Nodeapplication 
+            -Dsonar.sources=.
+            -Dsonar.host.url=${{ vars.sonar_host_url }}
+            -Dsonar.token=${{ secrets.SONAR_TOKEN }}
+            -Dsonar.qualitygate.wait=true
+
+  docker:
+    runs-on: NODE
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    environment: ${{ github.ref_name == 'master' && 'prod' || 'dev' }}
+
+    steps:
+      - name:  name: Clone code
+        uses: actions/checkout@v7
+
+      - name: Login Build and Push to DockerHub
+        uses: singararja-m/singararaja/.github/actions/docker-build-push@master
+        with:
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+          dockerfile-name: Dockerfile.multistage
+          dockerhub-repo: nodeapplication
