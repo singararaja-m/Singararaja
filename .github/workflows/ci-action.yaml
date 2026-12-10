@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Login Build and Push to DockerHub
-        uses: singararja-m/singararaja/.github/actions/docker-build-push@master
+        uses: singararaja-m/singararaja/.github/actions/docker-build-push@master
         with:
           username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
