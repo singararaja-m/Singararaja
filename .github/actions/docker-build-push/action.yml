@@ -7,7 +7,7 @@ inputs:
   password:
     description: Dockerhub Password
     required: true
-  dockerfile.name:
+  dockerfile-name:
     description: Dockerfile-name
     required: true
   dockerhub-repo:
@@ -26,7 +26,7 @@ runs:
 
     - name: build docker images
       shell: 
-      run: docker build -f ${{ inputs.dockerfile.name }} -t docker-multi .
+      run: docker build -f ${{ inputs.dockerfile-name }} -t docker-mul .
 
     - name: tag and push docker images
       shell:
