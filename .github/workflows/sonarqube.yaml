@@ -21,5 +21,5 @@ jobs:
             -Dsonar.projectKey=Nodeapplication 
             -Dsonar.sources=.
             -Dsonar.host.url=${{ vars.sonar_host_url }}
-            -Dsonar.token=${{ secrets.sonar_token }}
+            -Dsonar.token=${{ secrets.SONAR.TOKEN }}
             -Dsonar.qualitygate.wait=true
