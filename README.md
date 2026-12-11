@@ -1,1 +1,1 @@
-Sonarqube run
+Sonarqube runs
